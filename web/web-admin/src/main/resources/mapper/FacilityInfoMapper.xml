@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.psbc.lease.web.admin.mapper.FacilityInfoMapper">
+
+    <select id="selectListByApartmentId" resultType="com.psbc.lease.model.entity.FacilityInfo">
+        SELECT id, type, name, icon
+        FROM facility_info
+        WHERE is_deleted=0 AND id in (
+            SELECT facility_id
+            FROM apartment_facility
+            WHERE is_deleted=0 AND apartment_id=#{id}
+        )
+    </select>
+
+    <select id="selectListByRoomId" resultType="com.psbc.lease.model.entity.FacilityInfo">
+        SELECT id, type, name, icon
+        FROM facility_info
+        WHERE is_deleted=0 AND id in (
+            SELECT facility_id
+            FROM room_facility
+            WHERE is_deleted=0 AND room_id=#{id}
+        )
+    </select>
+</mapper>
